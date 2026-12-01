@@ -11,10 +11,12 @@ import { DEBOUNCE_DELAY_MS, QUICK_FILTERS, TOAST_DURATION_MS } from '../constant
 import { useAuth } from '../hooks/useAuth'
 import { useDebounce } from '../hooks/useDebounce'
 import { useGifs } from '../hooks/useGifs'
+import { useInstallPrompt } from '../hooks/useInstallPrompt'
 import type { Gif } from '../types/gif'
 
 export const GifsPage = () => {
     const { user, logout } = useAuth()
+    const { canInstall, promptInstall } = useInstallPrompt()
 
     const [query, setQuery] = useState('')
     const [toastMessage, setToastMessage] = useState<string | null>(null)
@@ -79,7 +81,11 @@ export const GifsPage = () => {
 
     return (
         <div className="gifs-page">
-            <AppHeader userName={user?.name ?? 'Invitado'} onLogout={logout} />
+            <AppHeader
+                userName={user?.name ?? 'Invitado'}
+                onLogout={logout}
+                onInstall={canInstall ? promptInstall : undefined}
+            />
 
             <div className="gifs-page__toolbar">
                 <SearchBar ref={searchInputRef} value={query} onChange={setQuery} onClear={handleClear} />
