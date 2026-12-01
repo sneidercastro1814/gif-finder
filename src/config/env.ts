@@ -1,7 +1,14 @@
-// 📌 PASO 4 — Centralizar las variables de entorno
-// TODO:
-//  1. Crea la función getEnvVar(key: keyof ImportMetaEnv): string
-//     que lea import.meta.env[key] y lance un Error si viene vacía.
-//  2. Exporta la constante `env` con las propiedades giphyApiKey y giphyBaseUrl.
+const getEnvVar = (key: keyof ImportMetaEnv): string => {
+    const value = import.meta.env[key]
 
-export {}
+    if (!value) {
+        throw new Error(`Falta la variable de entorno ${key}. Revisa tu archivo .env`)
+    }
+
+    return value
+}
+
+export const env = {
+    giphyApiKey: getEnvVar('VITE_GIPHY_API_KEY'),
+    giphyBaseUrl: getEnvVar('VITE_GIPHY_BASE_URL'),
+}
